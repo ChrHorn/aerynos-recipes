@@ -58,3 +58,4 @@ install     : |
     # Override tmpfile config created by meson to use the correct user
     rm -f %(installroot)%(tmpfilesdir)/noctalia-greeter.conf
     %tmpfiles 'd /var/lib/noctalia-greeter 0750 noctalia-greeter noctalia-greeter -'
+    %tmpfiles 'Z /var/lib/noctalia-greeter 0750 noctalia-greeter noctalia-greeter -'
