@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2024 AerynOS Developers
+# SPDX-FileCopyrightText: 2024 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 default: (_build build_file)
@@ -13,11 +13,11 @@ build_file := join(invocation_directory(), "stone.yaml")
 local_repo := env('LOCAL_REPO', '${HOME}/.cache/local_repo/x86_64')
 
 # Build the stone.yaml recipe using boulder
-_build target *args:
-    cd {{ invocation_directory() }}; {{boulder}} build {{args}} {{boulder_args}} -u {{ if path_exists(target) == "true" { target } else { error("Missing stone.yaml file") } }} -p {{ boulder_profile }}
+_build target:
+    cd {{ invocation_directory() }}; {{boulder}} build {{boulder_args}} -u {{ if path_exists(target) == "true" { target } else { error("Missing stone.yaml file") } }} -p {{ boulder_profile }}
 
 # Build stone.yaml from the current directory
-build *args: (_build build_file args)
+build: (_build build_file)
 
 # Chroot into target from stone.yaml recipe with boulder
 _chroot target:
@@ -89,8 +89,26 @@ clean: (_clean build_file)
 
 # Init git hooks
 _init target:
+    #!/usr/bin/env bash
     ln -sfv ../../tools/prepare-commit-msg.py $(git rev-parse --git-path hooks)/prepare-commit-msg
     ln -sfv ../../tools/pre-commit.py $(git rev-parse --git-path hooks)/pre-commit
+    gitconfig="$(git rev-parse --git-path config)"
+    grep -q '\[diff "moss"\]' "$gitconfig" || {
+        echo 'Enabling binary diff for manifest.*.bin files in' "${gitconfig}"
+        cat <<'EOT' | tee -a "$gitconfig"
+    [diff "moss"]
+    	textconv = moss inspect
+    	binary = true
+    EOT
+    }
+
+    grep -Pzq '\[alias\]\n\s*gone =' "$gitconfig" || {
+        echo -e '\nEnabling "git gone" alias in' "${gitconfig}"
+        cat <<'EOT' | tee -a "$gitconfig"
+    [alias]
+    	gone = "!f() { git fetch --all --prune; git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -D; }; f"
+    EOT
+    }
 init: (_init build_file)
 
 [confirm('This will delete ALL .stones in your local repo -- continue?')]
@@ -115,7 +133,7 @@ create-local:
 
 # index .stones in LOCAL_REPO (create it if it doesn't exist)
 index-local: create-local
-    cd {{ invocation_directory() }} && moss index {{local_repo}}
+    cd {{ invocation_directory() }} && moss index -i {{local_repo}}
 
 # list .stones in LOCAL_REPO (create it if it doesn't exist)
 ls-local: create-local
@@ -123,11 +141,11 @@ ls-local: create-local
 
 # move .stones to LOCAL_REPO (create if it doesn't exist) and reindex it
 mv-local: create-local
-    cd {{ invocation_directory() }} && mv -v *.stone {{local_repo}}/ && moss index {{local_repo}}
+    cd {{ invocation_directory() }} && mv -v *.stone {{local_repo}}/ && moss index -i {{local_repo}}
 
 # remove individual .stones present in LOCAL_REPO (create if it doesn't exist) and reindex it.
 rm-local target: create-local
-    cd {{ invocation_directory() }} && rm -v {{local_repo}}/{{target}} && moss index {{local_repo}}
+    cd {{ invocation_directory() }} && rm -v {{local_repo}}/{{target}} && moss index -i {{local_repo}}
 
 # Check for upstream updates
 updates:
