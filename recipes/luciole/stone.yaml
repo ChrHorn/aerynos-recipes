@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : luciole
+version     : "0.1.0"
+release     : 1
+homepage    : https://github.com/noctalia-dev/luciole
+upstreams   :
+    - git|https://github.com/noctalia-dev/luciole :
+        ref: b40c96336d97a15a3874bc93cb7b61627aeb3563
+summary     : Luciole is a native Wayland file manager using Noctalia rendering and controls
+description : |
+    Luciole, a native Wayland file manager using Noctalia rendering and controls.
+license     : MIT
+builddeps   :
+    - binary(wayland-scanner)
+    - pkgconfig(cairo)
+    - pkgconfig(cairo-ft)
+    - pkgconfig(egl)
+    - pkgconfig(fontconfig)
+    - pkgconfig(freetype2)
+    - pkgconfig(gdk-pixbuf-2.0)
+    - pkgconfig(gio-2.0)
+    - pkgconfig(gio-unix-2.0)
+    - pkgconfig(glesv2)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(glycin-2)
+    - pkgconfig(harfbuzz)
+    - pkgconfig(libacl)
+    - pkgconfig(libarchive)
+    - pkgconfig(liblzma)
+    - pkgconfig(libpng)
+    - pkgconfig(librsvg-2.0)
+    - pkgconfig(nlohmann_json)
+    - pkgconfig(pango)
+    - pkgconfig(pangocairo)
+    - pkgconfig(pangoft2)
+    - pkgconfig(tomlplusplus)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-cursor)
+    - pkgconfig(wayland-egl)
+    - pkgconfig(wayland-protocols)
+    - pkgconfig(xkbcommon)
+    - stb
+rundeps     :
+    # Desktop integration
+    - adwaita-icon-theme
+    - dconf
+    - gsettings-desktop-schemas
+    - shared-mime-info
+    # Image loading
+    - glycin-loaders
+    # File system integration, including trash and network backends
+    - gvfs
+    - gvfs-clients
+    - gvfs-smb
+    - glib-networking
+    # Optional preview and archive helpers
+    - ffmpeg
+    - ffmpegthumbnailer
+    - p7zip
+    - poppler-utils
+    # File chooser portal frontend
+    - xdg-desktop-portal
+setup       : |
+    %meson
+build       : |
+    %meson_build
+install     : |
+    %meson_install
