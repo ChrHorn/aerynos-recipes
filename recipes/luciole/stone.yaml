@@ -2,15 +2,16 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : luciole
-version     : "0.1.0"
-release     : 1
+version     : "1.0.0"
+release     : 2
 homepage    : https://github.com/noctalia-dev/luciole
 upstreams   :
-    - git|https://github.com/noctalia-dev/luciole :
-        ref: b40c96336d97a15a3874bc93cb7b61627aeb3563
-summary     : Luciole is a native Wayland file manager using Noctalia rendering and controls
+    - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.0.0.tar.gz : 024324a26a445ee009e6363c702c669dc2ea383b2148cf37000b3277ebf8a61f
+summary     : Native Wayland file manager using Noctalia rendering and controls
 description : |
-    Luciole, a native Wayland file manager using Noctalia rendering and controls.
+    A native Wayland file manager built to stay smooth: quick to start, fluid when scrolling through large folders, and previews that never block the window.
+
+    It offers grid, list and Miller column views, tabs, split view and rich file previews, and runs on any Wayland compositor. It also serves as the Open and Save file picker for other applications through xdg-desktop-portal. It pairs naturally with Noctalia and Umbriel. Under the hood: C++23, direct Wayland and OpenGL ES, with no Qt or GTK.
 license     : MIT
 builddeps   :
     - binary(wayland-scanner)
@@ -24,13 +25,14 @@ builddeps   :
     - pkgconfig(gio-unix-2.0)
     - pkgconfig(glesv2)
     - pkgconfig(glib-2.0)
-    - pkgconfig(glycin-2)
     - pkgconfig(harfbuzz)
     - pkgconfig(libacl)
     - pkgconfig(libarchive)
+    - pkgconfig(libcurl)
     - pkgconfig(liblzma)
     - pkgconfig(libpng)
     - pkgconfig(librsvg-2.0)
+    - pkgconfig(libxml-2.0)
     - pkgconfig(nlohmann_json)
     - pkgconfig(pango)
     - pkgconfig(pangocairo)
@@ -43,24 +45,21 @@ builddeps   :
     - pkgconfig(xkbcommon)
     - stb
 rundeps     :
-    # Desktop integration
     - adwaita-icon-theme
+    - bat
+    - bubblewrap
     - dconf
-    - gsettings-desktop-schemas
-    - shared-mime-info
-    # Image loading
+    - ffmpeg
+    - glib-networking
     - glycin-loaders
-    # File system integration, including trash and network backends
+    - gsettings-desktop-schemas
+    - gst-thumbnailers
     - gvfs
     - gvfs-clients
     - gvfs-smb
-    - glib-networking
-    # Optional preview and archive helpers
-    - ffmpeg
-    - ffmpegthumbnailer
     - p7zip
     - poppler-utils
-    # File chooser portal frontend
+    - shared-mime-info
     - xdg-desktop-portal
 setup       : |
     %meson

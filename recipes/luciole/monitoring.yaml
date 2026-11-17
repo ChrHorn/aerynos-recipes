@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 releases:
-  id: ~ # https://release-monitoring.org/ and use the numeric id in the url of project
-  rss: ~
+  id: 393710
+  rss: https://github.com/noctalia-dev/luciole/releases.atom
 security:
-  cpe: ~ # No CPE found, last checked (2026-11-17)
+  cpe: ~ # No CPE found, last checked (2026-12-04)
