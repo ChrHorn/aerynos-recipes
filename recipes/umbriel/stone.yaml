@@ -3,30 +3,47 @@
 
 name        : umbriel
 version     : "0.1.0"
-release     : 14
+release     : 15
 homepage    : https://github.com/noctalia-dev/umbriel
 license     : MIT
 upstreams   :
     - git|https://github.com/noctalia-dev/umbriel:
-        ref: a607fdf72b2fcab3d5757e852e555c2eee74e7bc
-summary     : A Wayland compositor built on wlroots and SceneFX.
+        ref: d1329334efd85adbb8990ee8af0fd805f34951a4
+summary     : A Wayland compositor built on wlroots.
 description : |
-    A Wayland compositor built on wlroots and SceneFX.
+    A Wayland compositor built on wlroots.
 builddeps   :
+    - binary(wayland-scanner)
     - pkgconfig(cairo)
+    - pkgconfig(egl)
+    - pkgconfig(gbm)
+    - pkgconfig(glesv2)
+    - pkgconfig(jemalloc)
+    - pkgconfig(lcms2)
+    - pkgconfig(libdisplay-info)
+    - pkgconfig(libdrm)
+    - pkgconfig(libeis-1.0)
+    - pkgconfig(libinput)
+    - pkgconfig(libsystemd)
+    - pkgconfig(libudev)
     - pkgconfig(nlohmann_json)
     - pkgconfig(pangocairo)
+    - pkgconfig(pixman-1)
     - pkgconfig(tomlplusplus)
+    - pkgconfig(wayland-client)
     - pkgconfig(wayland-protocols)
     - pkgconfig(wayland-server)
     - pkgconfig(wlroots-0.20)
+    - pkgconfig(xcb)
+    - pkgconfig(xcb-ewmh)
+    - pkgconfig(xcb-icccm)
+    - pkgconfig(xcb-randr)
+    - pkgconfig(xcb-shape)
     - pkgconfig(xkbcommon)
 rundeps     :
-    - binary(xwayland-satellite)
+    - binary(Xwayland)
     - xdg-desktop-portal-umbriel
 setup       : |
-    export CFLAGS="${CFLAGS//-D_FORTIFY_SOURCE=3/}"
-    export CXXFLAGS="${CXXFLAGS//-D_FORTIFY_SOURCE=3/}"
     %meson
 build       : |
     %meson_build
