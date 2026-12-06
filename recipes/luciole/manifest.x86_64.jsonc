@@ -5,6 +5,9 @@
 		"luciole": {
 			"build-depends": [
 				"binary(wayland-scanner)",
+				"dbus",
+				"ffmpeg",
+				"libwebp-devel",
 				"pkgconfig(cairo)",
 				"pkgconfig(cairo-ft)",
 				"pkgconfig(egl)",
@@ -33,6 +36,7 @@
 				"pkgconfig(wayland-egl)",
 				"pkgconfig(wayland-protocols)",
 				"pkgconfig(xkbcommon)",
+				"poppler-utils",
 				"stb"
 			],
 			"depends": [

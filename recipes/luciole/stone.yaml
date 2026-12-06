@@ -44,6 +44,11 @@ builddeps   :
     - pkgconfig(wayland-protocols)
     - pkgconfig(xkbcommon)
     - stb
+checkdeps   :
+    - dbus
+    - ffmpeg
+    - libwebp-devel
+    - poppler-utils
 rundeps     :
     - adwaita-icon-theme
     - bat
@@ -62,8 +67,14 @@ rundeps     :
     - shared-mime-info
     - xdg-desktop-portal
 setup       : |
-    %meson
+    %meson \
+        -Dtests=enabled
 build       : |
     %meson_build
 install     : |
     %meson_install
+check       : |
+    # TODO: Investigate failures
+    %meson_test \
+        --exclude luciole:archive-service \
+        --exclude luciole:thumbnail
