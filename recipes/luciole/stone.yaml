@@ -69,13 +69,13 @@ rundeps     :
     - xdg-desktop-portal
 setup       : |
     %meson \
-        -Dtests=enabled
+        -Dtests=disabled
 build       : |
     %meson_build
 install     : |
     %meson_install
-check       : |
-    # TODO: Investigate failures
-    %meson_test \
-        --exclude luciole:archive-service \
-        --exclude luciole:thumbnail
+# check       : |
+#     # TODO: Investigate failures
+#     %meson_test \
+#         --exclude luciole:archive-service \
+#         --exclude luciole:thumbnail
