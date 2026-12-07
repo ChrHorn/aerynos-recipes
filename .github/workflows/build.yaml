@@ -1,0 +1,33 @@
+name: Build aerynOS Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to build
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/chrhorn/boulder-toolchain:latest
+      # Fix EPERM: Operation not permitted
+      options: --privileged
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build
+        working-directory: recipes/{{ inputs.package }}
+        run: |
+          boulder build .
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: {{ inputs.package }}
+          path: recipes/{{ inputs.package }}
+          retention-days: 7
