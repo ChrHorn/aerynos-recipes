@@ -5,9 +5,6 @@
 		"luciole": {
 			"build-depends": [
 				"binary(wayland-scanner)",
-				"dbus",
-				"ffmpeg",
-				"libwebp-devel",
 				"pkgconfig(cairo)",
 				"pkgconfig(cairo-ft)",
 				"pkgconfig(egl)",
@@ -36,11 +33,9 @@
 				"pkgconfig(wayland-egl)",
 				"pkgconfig(wayland-protocols)",
 				"pkgconfig(xkbcommon)",
-				"poppler-utils",
 				"stb"
 			],
 			"depends": [
-				"adwaita-icon-theme",
 				"bat",
 				"bubblewrap",
 				"dconf",
@@ -50,7 +45,9 @@
 				"gsettings-desktop-schemas",
 				"gst-thumbnailers",
 				"gvfs",
+				"gvfs-afc",
 				"gvfs-clients",
+				"gvfs-mtp",
 				"gvfs-smb",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
 				"p7zip",
@@ -101,14 +98,20 @@
 				"/usr/share/luciole/assets/fonts/tabler-icons-license.txt",
 				"/usr/share/luciole/assets/fonts/tabler.json",
 				"/usr/share/luciole/assets/translations/ar.json",
+				"/usr/share/luciole/assets/translations/cs.json",
 				"/usr/share/luciole/assets/translations/de.json",
 				"/usr/share/luciole/assets/translations/en.json",
 				"/usr/share/luciole/assets/translations/es.json",
 				"/usr/share/luciole/assets/translations/fr.json",
 				"/usr/share/luciole/assets/translations/it.json",
+				"/usr/share/luciole/assets/translations/ja.json",
+				"/usr/share/luciole/assets/translations/ko.json",
 				"/usr/share/luciole/assets/translations/nl.json",
 				"/usr/share/luciole/assets/translations/pt-BR.json",
+				"/usr/share/luciole/assets/translations/ro.json",
 				"/usr/share/luciole/assets/translations/ru.json",
+				"/usr/share/luciole/assets/translations/sv.json",
+				"/usr/share/luciole/assets/translations/th.json",
 				"/usr/share/luciole/assets/translations/uk-UA.json",
 				"/usr/share/luciole/assets/translations/zh-Hans.json",
 				"/usr/share/xdg-desktop-portal/portals/luciole.portal",
@@ -121,6 +124,6 @@
 		}
 	},
 	"source-name": "luciole",
-	"source-release": "2",
-	"source-version": "1.0.0"
+	"source-release": "3",
+	"source-version": "1.1.0"
 }
