@@ -60,6 +60,7 @@ rundeps     :
     - gsettings-desktop-schemas
     - gst-thumbnailers
     - gvfs
+    - gvfs-afc
     - gvfs-clients
     - gvfs-mtp
     - gvfs-smb
