@@ -6,12 +6,13 @@ version     : "1.1.0"
 release     : 3
 homepage    : https://github.com/noctalia-dev/luciole
 upstreams   :
-    - https://github.com/noctalia-dev/luciole/archive/refs/tags/v1.1.0.tar.gz : cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
+    - git|https://github.com/Ly-sec/luciole:
+        ref: da21254ab3efebc2a5078f1ac7f3734fa2857cda
 summary     : Native Wayland file manager using Noctalia rendering and controls
 description : |
     A native Wayland file manager built to stay smooth: quick to start, fluid when scrolling through large folders, and previews that never block the window.
 
-    It offers grid, list and Miller column views, tabs, split view and rich file previews, and runs on any Wayland compositor. It also serves as the Open and Save file picker for other applications through xdg-desktop-portal. It pairs naturally with Noctalia and Umbriel. Under the hood: C++23, direct Wayland and OpenGL ES, with no Qt or GTK.
+    It offers grid, list and Miller column views, tabs, split view and rich file previews. It also serves as the Open and Save file picker for other applications through xdg-desktop-portal. It pairs naturally with Noctalia and Umbriel.
 license     : MIT
 builddeps   :
     - binary(wayland-scanner)
@@ -44,15 +45,17 @@ builddeps   :
     - pkgconfig(wayland-protocols)
     - pkgconfig(xkbcommon)
     - stb
-# checkdeps   :
-#     - dbus
-#     - ffmpeg
-#     - libwebp-devel
-#     - poppler-utils
+checkdeps   :
+    - binary(7z)
+    - binary(dbus-daemon)
+    - ffmpeg
+    - poppler-utils 
 rundeps     :
-    - bat
-    - bubblewrap
-    - dconf
+    - binary(7z)
+    - binary(bat)
+    - binary(bwrap)
+    - binary(dconf)
+    - binary(pkexec)
     - ffmpeg
     - glib-networking
     - glycin-loaders
@@ -60,22 +63,20 @@ rundeps     :
     - gst-thumbnailers
     - gvfs
     - gvfs-afc
-    - gvfs-clients
     - gvfs-mtp
     - gvfs-smb
-    - p7zip
-    - poppler-utils
+    - poppler-utils 
     - shared-mime-info
     - xdg-desktop-portal
 setup       : |
     %meson \
-        -Dtests=disabled
+        -Dtests=enabled
 build       : |
     %meson_build
 install     : |
     %meson_install
-# check       : |
-#     # TODO: Investigate failures 
-#     %meson_test \
-#         --exclude luciole:archive-service \
-#         --exclude luciole:thumbnail
+check       : |
+    # Failures are already fixed upstream, check again next release (> v1.1.0)
+    %meson_test  \
+        --exclude luciole:archive-service \
+        --exclude luciole:thumbnail

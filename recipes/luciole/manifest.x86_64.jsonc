@@ -4,6 +4,10 @@
 	"packages": {
 		"luciole": {
 			"build-depends": [
+				"binary(7z)",
+				"binary(dbus-daemon)",
+				"binary(ffprobe)",
+				"binary(pdfinfo)",
 				"binary(wayland-scanner)",
 				"pkgconfig(cairo)",
 				"pkgconfig(cairo-ft)",
@@ -22,6 +26,7 @@
 				"pkgconfig(liblzma)",
 				"pkgconfig(libpng)",
 				"pkgconfig(librsvg-2.0)",
+				"pkgconfig(libwebp)",
 				"pkgconfig(libxml-2.0)",
 				"pkgconfig(nlohmann_json)",
 				"pkgconfig(pango)",
@@ -36,10 +41,15 @@
 				"stb"
 			],
 			"depends": [
-				"bat",
-				"bubblewrap",
-				"dconf",
-				"ffmpeg",
+				"binary(7z)",
+				"binary(bat)",
+				"binary(bwrap)",
+				"binary(dconf)",
+				"binary(ffmpeg)",
+				"binary(ffprobe)",
+				"binary(pdfinfo)",
+				"binary(pdftoppm)",
+				"binary(pkexec)",
 				"glib-networking",
 				"glycin-loaders",
 				"gsettings-desktop-schemas",
@@ -50,8 +60,6 @@
 				"gvfs-mtp",
 				"gvfs-smb",
 				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
-				"p7zip",
-				"poppler-utils",
 				"shared-mime-info",
 				"soname(libEGL.so.1(x86_64))",
 				"soname(libGLESv2.so.2(x86_64))",

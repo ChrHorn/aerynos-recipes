@@ -1,12 +1,12 @@
-# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 # SPDX-License-Identifier: MPL-2.0
 
 name        : noctalia
-version     : "5.5.0"
-release     : 14
+version     : "5.7.0"
+release     : 16
 homepage    : https://github.com/noctalia-dev/noctalia
 upstreams   :
-    - https://github.com/noctalia-dev/noctalia/archive/refs/tags/v5.5.0.tar.gz : f3fe8a1f1d4306280413e04f934400b787dba212d296d97dfd638bcb55c78262
+    - git|https://github.com/noctalia-dev/noctalia : 7468f8f8bd0100bb4fcc96c2e5e88923ae36d1b9
 summary     : A sleek and minimal desktop shell thoughtfully crafted for Wayland
 description : |
     Noctalia is a native Wayland desktop shell providing the shell layer around
@@ -40,17 +40,20 @@ builddeps   :
     - pkgconfig(wireplumber-0.5)
     - pkgconfig(xkbregistry)
     - stb
-rundeps:
+rundeps     :
     - binary(ddcutil)
     - binary(git)
     - binary(powerprofilesctl)
     - binary(upower)
     - sound-theme-freedesktop
+checkdeps   :
+    - dejavu-fonts-ttf
 setup       : |
     export CFLAGS+=" -I%(includedir)/stb"
     export CXXFLAGS+=" -I%(includedir)/stb"
 
     %meson \
+        --libexecdir=lib \
         -Djemalloc=enabled \
         -Dtests=enabled
 build       : |
