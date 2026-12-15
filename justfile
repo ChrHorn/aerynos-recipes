@@ -19,6 +19,14 @@ _build target:
 # Build stone.yaml from the current directory
 build: (_build build_file)
 
+# Trigger a recipe build on GitHub and save the workflow run ID
+gh-build package:
+    "{{ justfile_directory() }}/scripts/gh-recipe.sh" build "{{ package }}"
+
+# Check saved GitHub builds and download finished results
+gh-fetch *targets:
+    "{{ justfile_directory() }}/scripts/gh-recipe.sh" fetch {{ targets }}
+
 # Chroot into target from stone.yaml recipe with boulder
 _chroot target:
     cd {{ invocation_directory() }}; {{boulder}} {{boulder_args}} chroot {{ if path_exists(target) == "true" { target } else { error("Missing stone.yaml file") } }}

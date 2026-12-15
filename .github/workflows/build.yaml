@@ -29,7 +29,7 @@ jobs:
       - name: Build package
         working-directory: recipes/${{ inputs.package }}
         run: |
-          boulder build .
+          boulder $BOULDER_ARGS build -u stone.yaml -p default-x86_64
 
       - name: Archive package
         env:
@@ -38,12 +38,8 @@ jobs:
           tar -czf "$GITHUB_WORKSPACE/$PACKAGE.tar.gz" \
             -C "$GITHUB_WORKSPACE/recipes" "$PACKAGE"
 
-      - name: Publish package release
-        uses: softprops/action-gh-release@v3
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: aerynos-packages
-          target_commitish: ${{ github.sha }}
-          name: aerynOS package builds
-          files: ${{ github.workspace }}/${{ inputs.package }}.tar.gz
-          overwrite_files: true
-          make_latest: false
+          name: ${{ inputs.package }}
+          path: ${{ github.workspace }}/${{ inputs.package }}.tar.gz
