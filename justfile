@@ -20,12 +20,19 @@ _build target:
 build: (_build build_file)
 
 # Trigger a recipe build on GitHub and save the workflow run ID
-gh-build package:
-    "{{ justfile_directory() }}/scripts/gh-recipe.sh" build "{{ package }}"
+[no-cd]
+gh-build directory:
+    "{{ justfile_directory() }}/scripts/gh-recipe.py" build "{{ directory }}"
 
 # Check saved GitHub builds and download finished results
-gh-fetch *targets:
-    "{{ justfile_directory() }}/scripts/gh-recipe.sh" fetch {{ targets }}
+[no-cd]
+gh-fetch:
+    "{{ justfile_directory() }}/scripts/gh-recipe.py" fetch
+
+# Watch saved GitHub builds until all are complete
+[no-cd]
+gh-watch:
+    "{{ justfile_directory() }}/scripts/gh-recipe.py" watch
 
 # Chroot into target from stone.yaml recipe with boulder
 _chroot target:
