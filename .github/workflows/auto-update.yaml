@@ -162,8 +162,39 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "Pushed recipe updates to auto-update"
 
-  publish:
+  merge:
     needs: commit
+    if: ${{ needs.commit.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rebase auto-update onto main
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin \
+            +refs/heads/main:refs/remotes/origin/main \
+            +refs/heads/auto-update:refs/remotes/origin/auto-update
+
+          git switch --create auto-update --track origin/auto-update
+
+          git rebase origin/main
+
+          git push origin HEAD:refs/heads/main
+
+  publish:
+    needs: merge
     if: ${{ inputs.publish && needs.commit.outputs.changed == 'true' }}
     uses: ./.github/workflows/publish-package.yaml
     with:
