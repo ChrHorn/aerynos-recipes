@@ -16,6 +16,11 @@ on:
         type: boolean
   workflow_call:
     inputs:
+      publish:
+        description: Trigger repository publishing after building
+        required: false
+        default: false
+        type: boolean
       package:
         description: Package to build
         required: true
@@ -103,7 +108,7 @@ jobs:
 
   publish:
     needs: build
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+    if: ${{ inputs.publish }}
     uses: ./.github/workflows/publish-package.yaml
     with:
       source_run_id: ${{ github.run_id }}

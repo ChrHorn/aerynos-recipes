@@ -1,6 +1,10 @@
 name: Auto update packages
 
 on:
+  schedule:
+    - cron: '17 */12 * * *'
+      timezone: Europe/Berlin
+
   workflow_dispatch:
     inputs:
       publish:
@@ -86,6 +90,7 @@ jobs:
       package: ${{ matrix.package }}
       update: true
       ref: main
+      publish: false
 
   commit:
     needs: build
@@ -118,6 +123,7 @@ jobs:
 
           shopt -s nullglob
           archives=(incoming/recipe-*.tar)
+
           if (( ${#archives[@]} == 0 )); then
             echo "No successful builds to commit"
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -126,6 +132,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git checkout -B auto-update origin/main
 
           for archive in "${archives[@]}"; do
@@ -157,7 +164,10 @@ jobs:
           fi
 
           remote_sha="$(git ls-remote --heads origin auto-update | cut -f1)"
-          git push --force-with-lease="refs/heads/auto-update:$remote_sha" origin HEAD:refs/heads/auto-update
+
+          git push \
+            --force-with-lease="refs/heads/auto-update:$remote_sha" \
+            origin HEAD:refs/heads/auto-update
 
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "Pushed recipe updates to auto-update"
@@ -194,8 +204,8 @@ jobs:
           git push origin HEAD:refs/heads/main
 
   publish:
-    needs: merge
-    if: ${{ inputs.publish && needs.commit.outputs.changed == 'true' }}
+    needs: [commit, merge]
+    if: ${{ (inputs.publish || github.event_name == 'schedule') && needs.commit.outputs.changed == 'true' && needs.merge.result == 'success' }}
     uses: ./.github/workflows/publish-package.yaml
     with:
       source_run_id: ${{ github.run_id }}
