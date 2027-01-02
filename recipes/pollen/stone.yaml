@@ -3,10 +3,10 @@
 
 name        : pollen
 version     : "1.3.1"
-release     : 1
+release     : 2
 homepage    : https://pollendesktop.com/
 upstreams   :
-    - git|https://github.com/noctalia-dev/pollen : a72762a4efc462e408583c8ffa957d7d444a50a5
+    - git|https://github.com/noctalia-dev/pollen : 9bcc83fa343403c82595c9df3d6443fd8ef785fb
 branch      : main
 summary     : A Linux desktop that's easy to learn and yours to shape
 description : |
